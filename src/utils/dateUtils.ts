@@ -1,8 +1,8 @@
-import { format, startOfWeek, startOfMonth, startOfYear, parseISO } from 'date-fns';
+import { format, startOfWeek, startOfYear, parseISO } from 'date-fns';
 
 export const getCurrentPeriod = (type: 'yearly' | 'monthly' | 'weekly' | 'daily'): string => {
   const now = new Date();
-  
+
   switch (type) {
     case 'yearly':
       return format(now, 'yyyy');
@@ -40,7 +40,7 @@ export const getPeriodStart = (period: string, type: 'yearly' | 'monthly' | 'wee
 
 export const formatPeriodDisplay = (period: string, type: 'yearly' | 'monthly' | 'weekly' | 'daily'): string => {
   const date = getPeriodStart(period, type);
-  
+
   switch (type) {
     case 'yearly':
       return format(date, 'yyyy');
@@ -57,7 +57,7 @@ export const formatPeriodDisplay = (period: string, type: 'yearly' | 'monthly' |
 
 export const getPreviousPeriod = (period: string, type: 'yearly' | 'monthly' | 'weekly' | 'daily'): string => {
   const date = getPeriodStart(period, type);
-  
+
   switch (type) {
     case 'yearly':
       return format(new Date(date.getFullYear() - 1, 0, 1), 'yyyy');
@@ -74,7 +74,7 @@ export const getPreviousPeriod = (period: string, type: 'yearly' | 'monthly' | '
 
 export const getNextPeriod = (period: string, type: 'yearly' | 'monthly' | 'weekly' | 'daily'): string => {
   const date = getPeriodStart(period, type);
-  
+
   switch (type) {
     case 'yearly':
       return format(new Date(date.getFullYear() + 1, 0, 1), 'yyyy');

@@ -4,7 +4,7 @@ import { TaskCategory } from '../types';
 import { getCategoryConfig } from '../utils/categoryUtils';
 
 const Dashboard: React.FC = () => {
-  const { todos, plans } = useTodoStore();
+  const { todos } = useTodoStore();
 
   const totalTodos = todos.length;
   const completedTodos = todos.filter(todo => todo.completed).length;
@@ -14,7 +14,7 @@ const Dashboard: React.FC = () => {
     const categoryTodos = todos.filter(todo => todo.taskCategory === category);
     const completed = categoryTodos.filter(todo => todo.completed).length;
     const config = getCategoryConfig(category);
-    
+
     return {
       category,
       name: config.name,
@@ -40,12 +40,12 @@ const Dashboard: React.FC = () => {
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Total Tasks</h3>
           <p className="text-3xl font-bold text-blue-600">{totalTodos}</p>
         </div>
-        
+
         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Completed</h3>
           <p className="text-3xl font-bold text-green-600">{completedTodos}</p>
         </div>
-        
+
         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Completion Rate</h3>
           <p className="text-3xl font-bold text-purple-600">{completionRate.toFixed(1)}%</p>
@@ -66,9 +66,9 @@ const Dashboard: React.FC = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <div className="w-24 bg-gray-200 rounded-full h-2">
-                  <div 
+                  <div
                     className="h-2 rounded-full transition-all duration-300"
-                    style={{ 
+                    style={{
                       width: `${stat.percentage}%`,
                       backgroundColor: stat.color
                     }}
